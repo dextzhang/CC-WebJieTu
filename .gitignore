@@ -1,0 +1,14 @@
+# OS files
+Thumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

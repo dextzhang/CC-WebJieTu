@@ -1,0 +1,195 @@
+:root {
+  --bg-main: #f9f9fb;
+  --bg-card: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --btn-primary-bg: #2c2c2e;
+  --btn-primary-hover: #1c1c1e;
+  --border-light: #e5e5e7;
+  --border-hover: #d2d2d7;
+  --icon-color: #48484a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 280px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.popup-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+/* 头部 Header */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 10px;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: block;
+}
+
+.logo-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+.version-tag {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: #f5f5f7;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+}
+
+/* 功能按钮区域 */
+.popup-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+/* 长截图主按钮：素雅高级黑 */
+.primary-btn {
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-bg);
+  color: #ffffff;
+}
+
+.primary-btn:hover {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+}
+
+.primary-btn .btn-icon {
+  color: #ffffff;
+}
+
+.primary-btn .btn-text .desc {
+  color: #a1a1a6;
+}
+
+/* 可视区和延迟次要按钮：白底细线 */
+.secondary-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+}
+
+.secondary-btn:hover {
+  background: #f5f5f7;
+  border-color: var(--border-hover);
+}
+
+.secondary-btn .btn-icon {
+  color: var(--icon-color);
+}
+
+/* 按钮图标与文字 */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.btn-text .title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-text .desc {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+/* 倒计时遮罩层 */
+.countdown-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-card);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.countdown-number {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--btn-primary-bg);
+  animation: scaleDown 1s infinite;
+}
+
+@keyframes scaleDown {
+  0% { transform: scale(0.7); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+.countdown-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 页脚 */
+.popup-footer {
+  text-align: center;
+  font-size: 8px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-light);
+  padding-top: 8px;
+  opacity: 0.7;
+}

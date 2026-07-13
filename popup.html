@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- 头部标识：极简素雅设计 -->
+    <header class="popup-header">
+      <div class="logo-group">
+        <img src="icons/icon128.png" class="logo-img" alt="logo">
+        <h1 class="logo-title">CC 网页截图</h1>
+      </div>
+      <span class="version-tag">v1.0</span>
+    </header>
+
+    <!-- 功能按钮列表 -->
+    <main class="popup-main">
+      <!-- 按钮1：长截图（主色石墨黑） -->
+      <button id="btn-full" class="action-btn primary-btn">
+        <div class="btn-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 5v14h18V5Zm16 12H5V7h14ZM12 9a3 3 0 1 0 3 3a3.003 3.003 0 0 0-3-3m0 4.8a1.8 1.8 0 1 1 1.8-1.8a1.8 1.8 0 0 1-1.8 1.8m4.2-4H18v.2c0 .99-.81 1.8-1.8 1.8v1.2c1.65 0 3-1.35 3-3V9.8Z"/></svg>
+        </div>
+        <div class="btn-text">
+          <div class="title">整页滚动截图</div>
+          <div class="desc">自动滚动捕获完整网页长图</div>
+        </div>
+      </button>
+
+      <!-- 按钮2：可视区截图 -->
+      <button id="btn-visible" class="action-btn secondary-btn">
+        <div class="btn-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 9a3 3 0 1 0 3 3a3 3 0 0 0-3-3m0 4.5a1.5 1.5 0 1 1 1.5-1.5a1.5 1.5 0 0 1-1.5 1.5M19 4h-3.17L14.2 2H9.8L8.17 4H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 14H5V6h3.88l1.63-2h2.98l1.63 2H19v12Z"/></svg>
+        </div>
+        <div class="btn-text">
+          <div class="title">可视区域截图</div>
+          <div class="desc">截取当前屏幕所见范围</div>
+        </div>
+      </button>
+
+      <!-- 按钮3：延迟截图 -->
+      <button id="btn-delay" class="action-btn secondary-btn">
+        <div class="btn-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="m20.3 20.3l-1.4-1.4l-1.3 1.3l-1.4-1.4l1.3-1.3l-1.4-1.4L18.4 15l-1.4-1.4l1.4-1.4l1.4 1.4l1.3-1.3l1.4 1.4l-1.3 1.3ZM12 20q-3.325 0-5.663-2.337Q4 15.325 4 12t2.337-5.663Q8.675 4 12 4q1.725 0 3.25.688T17.9 6.55l1.45-1.45l1.4 1.4L19.3 6.95q.85.925 1.375 2.088T21.2 11.5q0 .175-.013.338T21.15 12.2H19.1q.05-.275.075-.537T19.2 11.5q0-3-2.1-5.1T12 4.3q-3 0-5.1 2.1T4.8 11.5q0 3 2.1 5.1T12 18.7q.275 0 .538-.025t.537-.075v2.05q-.275.05-.537.075T12 20.8Zm0-3.3l4-4l-1.4-1.4l-2.6 2.6V6.5h-2V13l2 2Z"/></svg>
+        </div>
+        <div class="btn-text">
+          <div class="title">延迟 3 秒截图</div>
+          <div class="desc">倒计时后截取可视区域</div>
+        </div>
+      </button>
+    </main>
+
+    <!-- 倒计时指示器 -->
+    <div id="countdown-overlay" class="countdown-overlay" style="display: none;">
+      <div id="countdown-number" class="countdown-number">3</div>
+      <div class="countdown-label">正在准备截图...</div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="popup-footer">
+      <span>Designed by CC Studio</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
