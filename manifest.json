@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CC 网页长截图",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "一款优雅通用的 Web 网页长截图与可视区截图插件，支持智能隐藏悬浮元素，完美适配 Chrome 与 Edge。",
   "icons": {
     "16": "icons/icon16.png",
