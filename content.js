@@ -38,12 +38,7 @@ function getFixedAndStickyElements() {
           
         if (isFullScreenBg) return;
 
-        // 核心算法优化：大尺寸骨架豁免机制
-        // 如果隐藏了起布局骨架作用的大型侧栏，会导致右侧 Flex/Grid 布局彻底失去支撑而崩塌。
-        // 同时，保留大侧栏在长图拼合时能在大画布里自然延展，最符合长图完整性。
-        // 因此，我们只隐藏小尺寸悬浮元素：
-        // 1. 宽度较窄的侧边悬浮物（如回到顶部、侧边悬浮窗，width < 120px）
-        // 2. 高度较矮的横条悬浮物（如顶部导航栏、底部广告条，height < 120px）
+        // 宽大侧栏（width >= 120px 且 height >= 120px）通常是布局骨架，不予隐藏。
         const isSmallSuspended = rect.width < 120 || rect.height < 120;
         
         if (isSmallSuspended) {
@@ -60,23 +55,49 @@ function getFixedAndStickyElements() {
 // 延迟辅助函数
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// 记录上一次成功截图的时间戳，防止超限
+let lastCaptureTime = 0;
+// 设定最小两次截图之间的时间物理间隔（毫秒），每秒截图限制在2次以内，完美避开浏览器限制
+const MIN_CAPTURE_INTERVAL = 500;
+
+// 节流安全截图函数，防止触发 MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND 配额限制
+async function safeCapture() {
+  const now = Date.now();
+  const timeSinceLast = now - lastCaptureTime;
+  
+  // 如果两次截图间隔小于安全限制，强行挂起代码补齐时间
+  if (timeSinceLast < MIN_CAPTURE_INTERVAL) {
+    const waitTime = MIN_CAPTURE_INTERVAL - timeSinceLast;
+    await delay(waitTime);
+  }
+  
+  // 发送截图消息
+  const response = await new Promise((resolve) => {
+    chrome.runtime.sendMessage({ action: "capture" }, resolve);
+  });
+  
+  // 更新截图时间戳
+  lastCaptureTime = Date.now();
+  return response;
+}
+
 // 可视区域截图
 async function captureVisibleArea() {
-  chrome.runtime.sendMessage({ action: "capture" }, (response) => {
-    if (response && response.status === "success") {
-      chrome.runtime.sendMessage({
-        action: "save_screenshots",
-        screenshots: [{ dataUrl: response.dataUrl, y: 0 }],
-        totalWidth: window.innerWidth,
-        totalHeight: window.innerHeight,
-        viewportWidth: window.innerWidth,
-        viewportHeight: window.innerHeight,
-        title: document.title || "可视区截图"
-      });
-    } else {
-      alert("截图失败: " + (response ? response.message : "未知错误"));
-    }
-  });
+  const response = await safeCapture();
+  
+  if (response && response.status === "success") {
+    chrome.runtime.sendMessage({
+      action: "save_screenshots",
+      screenshots: [{ dataUrl: response.dataUrl, y: 0 }],
+      totalWidth: window.innerWidth,
+      totalHeight: window.innerHeight,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      title: document.title || "可视区截图"
+    });
+  } else {
+    alert("截图失败: " + (response ? response.message : "未知错误"));
+  }
 }
 
 // 整页长截图核心逻辑
@@ -121,7 +142,6 @@ async function captureFullPage() {
       element: el,
       originalVisibility: el.style.visibility
     });
-    // 此时先不隐藏，让第一帧可以保留网页顶部导航栏
   });
 
   // 更新初始标题和角标
@@ -162,11 +182,9 @@ async function captureFullPage() {
     document.title = `[截图 ${i + 1}/${totalFrames}] ${originalTitle}`;
     chrome.runtime.sendMessage({ action: "update_badge", text: percentStr });
 
-    // 请求 background.js 截取当前视口
+    // 请求 background.js 截取当前视口 (使用安全节流函数)
     try {
-      const response = await new Promise((resolve) => {
-        chrome.runtime.sendMessage({ action: "capture" }, resolve);
-      });
+      const response = await safeCapture();
 
       if (response && response.status === "success") {
         screenshots.push({
@@ -179,14 +197,11 @@ async function captureFullPage() {
         break;
       }
 
-      // 关键核心：第一帧截图成功完成后，开始隐藏小尺寸悬浮元素
+      // 第一帧截图成功完成后，开始隐藏小尺寸悬浮元素
       if (i === 0 && fixedElements.length > 0) {
         fixedElements.forEach((el) => {
-          // 核心优化：使用 visibility: hidden 代替 display: none
-          // 这能保留元素的物理占位，绝对防止网页发生 Reflow (布局重排) 引发排版崩塌
           el.style.visibility = "hidden";
         });
-        // 强制浏览器回流刷新样式
         void document.documentElement.offsetHeight;
       }
 
